@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us – Fecal Well</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5; color: #333; padding: 20px;
+        }
+        .container {
+            max-width: 700px; margin: 40px auto; background: white;
+            padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .app-name { font-size: 22px; font-weight: 700; color: #4A90D9; margin-bottom: 8px; }
+        h1 { font-size: 28px; color: #1a1a1a; margin-bottom: 8px; }
+        .subtitle { font-size: 14px; color: #777; margin-bottom: 32px; }
+
+        .info-bar {
+            display: flex; gap: 32px; background: #f8f9fa; border-radius: 8px;
+            padding: 16px 24px; margin-bottom: 32px; flex-wrap: wrap;
+        }
+        .info-item { font-size: 13px; }
+        .info-item .label { font-weight: 600; color: #555; margin-bottom: 2px; }
+        .info-item .value { color: #333; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-size: 14px; font-weight: 500; color: #333; margin-bottom: 6px; }
+        input[type="text"], input[type="email"], select, textarea {
+            width: 100%; padding: 12px 14px; border: 1px solid #ddd;
+            border-radius: 6px; font-size: 14px; color: #333;
+            outline: none; transition: border-color 0.2s;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus { border-color: #4A90D9; }
+        textarea { resize: vertical; min-height: 140px; }
+        select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+
+        .btn-submit {
+            width: 100%; padding: 14px; background: #4A90D9; color: white;
+            border: none; border-radius: 6px; font-size: 15px; font-weight: 600;
+            cursor: pointer; transition: background 0.2s;
+        }
+        .btn-submit:hover { background: #3a7bc8; }
+        .btn-submit:disabled { background: #aaa; cursor: not-allowed; }
+
+        .message { padding: 14px 16px; border-radius: 6px; font-size: 14px; margin-top: 16px; display: none; }
+        .message.success { background: #e6f4ea; color: #2d7a3d; border: 1px solid #b6dfbc; }
+        .message.error { background: #fdecea; color: #c0392b; border: 1px solid #f5c6c3; }
+
+        .footer { text-align: center; margin-top: 40px; color: #999; font-size: 13px; border-top: 1px solid #eee; padding-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app-name">Fecal Well</div>
+        <h1>Contact Us</h1>
+        <p class="subtitle">We're here to help. Fill out the form below and we'll get back to you.</p>
+
+        <div class="info-bar">
+            <div class="info-item">
+                <div class="label">Email</div>
+                <div class="value"><a href="mailto:ruito@aicu.life" style="color:#4A90D9;">ruito@aicu.life</a></div>
+            </div>
+        </div>
+
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="issueType">Issue Type</label>
+                <select id="issueType" name="issueType" required>
+                    <option value="" disabled selected>Select an issue type</option>
+                    <option value="App Usage">App Usage Problem</option>
+                    <option value="Account / Data">Account / Data</option>
+                    <option value="Subscription / Billing">Subscription / Billing</option>
+                    <option value="Privacy">Privacy</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Describe your issue or question in detail..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Email</button>
+        </form>
+
+        <div class="footer">
+            <p><strong>Fecal Well</strong></p>
+            <p>Last Updated: May 29, 2026</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const issueType = document.getElementById('issueType').value;
+            const message = document.getElementById('message').value.trim();
+
+            const subject = encodeURIComponent('[Fecal Well] ' + issueType);
+            const body = encodeURIComponent(
+                'Name: ' + name + '\nEmail: ' + email + '\n\n' + message
+            );
+
+            window.location.href = 'mailto:ruito@aicu.life?subject=' + subject + '&body=' + body;
+        });
+    </script>
+</body>
+</html>
